@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dplora"
+version = "1.0.0"
+description = "Dynamic Parallel LoRA for Stable Diffusion and causal language models"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.6", "safetensors>=0.5"]
+
+[project.optional-dependencies]
+llm = ["accelerate>=1.2,<2", "transformers>=4.51,<5", "sentencepiece>=0.2", "protobuf>=4"]
+sd = ["accelerate>=1.2,<2", "diffusers>=0.30.3,<0.34", "transformers>=4.51,<5", "Pillow>=10", "numpy>=1.24"]
+data = ["huggingface-hub>=0.30", "pyarrow>=15,<22", "Pillow>=10"]
+
+[project.scripts]
+dplora-train-llm = "dplora.train_llm:main"
+dplora-train-sd = "dplora.train_sd:main"
+dplora-infer = "dplora.infer:main"
+dplora-prepare-data = "dplora.prepare_data:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
